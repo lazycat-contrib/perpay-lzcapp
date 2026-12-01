@@ -1,0 +1,13 @@
+params:
+  - id: trusted_proxy_cidrs
+    type: string
+    name: "Trusted Proxy CIDRs"
+    description: "Comma-separated CIDR ranges the ingress forwards from, used to resolve real client IP (X-Forwarded-For). If unsure, use 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16."
+    default_value: "172.16.0.0/12,10.0.0.0/8,192.168.0.0/16"
+    optional: false
+
+locales:
+  zh:
+    trusted_proxy_cidrs:
+      name: "可信代理网段"
+      description: "懒猫 ingress 转发来源的网段（CIDR，逗号分隔），用于解析真实客户端 IP。不确定可填 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16。"

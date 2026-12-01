@@ -1,0 +1,36 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/perpay.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: image
+    image: perpay
+
+images:
+  - id: perpay
+    target: service
+    service: perpay
+    source: ghcr.io/mashiro0619/perpay
+    channel: stable
+    sort: semver
+    # 稳定版 semver tag；预发布（alpha/rc）自动被 stable 通道过滤
+    tag_regex: '^(?:v)?(\d+\.\d+\.\d+)$'
+    version_regex: '^v?(?P<version>\d+\.\d+\.\d+)$'
+    delivery:
+      mode: mirror
+
+stores:
+  private:
+    enabled: true
+    skip_if_version_exists: false
+    name: "PerPay"
+  official:
+    enabled: false

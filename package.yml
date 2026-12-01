@@ -1,0 +1,12 @@
+package: community.lazycat.app.perpay
+version: 1.0.0
+name: PerPay
+description: "Self-hosted Alipay personal payment system for indie developers: no always-on listener, no merchant contract"
+min_os_version: 1.5.0
+homepage: https://github.com/Mashiro0619/PerPay
+author: Mashiro0619
+license: MIT
+locales:
+  zh:
+    name: PerPay
+    description: "面向个人开发者的支付宝个人收款系统：免挂机监听、免商户签约，静态收款码收银台 + 服务端定时查账对账，支持多网站多账号、原生 API 与易支付兼容"
