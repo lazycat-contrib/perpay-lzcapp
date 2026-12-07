@@ -4,11 +4,11 @@ application:
   upstreams:
     - location: /
       backend: http://perpay:6190/
-
 services:
   perpay:
     # ghcr.io/mashiro0619/perpay:1.0.0（amd64/arm64 多架构）
-    image: ghcr.1ms.run/mashiro0619/perpay:1.0.0@sha256:7017e37293aaec429b845f3cc6747032073abbc5dc48d9e42c8963385e3b416c
+    # upstream: ghcr.io/mashiro0619/perpay:1.1.0
+    image: ghcr.1ms.run/mashiro0619/perpay:1.1.0
     user: "1000:1000"
     environment:
       - TZ=Asia/Shanghai
@@ -28,7 +28,6 @@ services:
       retries: 3
       start_period: 5m
     stop_grace_period: 30s
-
   # 定时备份 sidecar：与上游 compose 的 backup 服务一致（无网络）
   backup:
     # 同一镜像（见 perpay 的 image 注释）：perpay 1.0.0 digest 钉住
@@ -52,7 +51,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10m
-
 locales:
   zh:
     trusted_proxy_cidrs:
@@ -80,22 +78,22 @@ locales:
       - 免责声明：本项目非支付宝官方产品，账号风控风险自负（详见上游 DISCLAIMER.md）
 en:
   usage: |
-      PerPay is a self-hosted Alipay personal payment system for indie developers: no always-on listener, no merchant contract. Static QR checkout, server-side statement polling for reconciliation, signed callbacks to your business sites. Multi-site, multi-account, native API and EPay V1/V2 compatible.
+    PerPay is a self-hosted Alipay personal payment system for indie developers: no always-on listener, no merchant contract. Static QR checkout, server-side statement polling for reconciliation, signed callbacks to your business sites. Multi-site, multi-account, native API and EPay V1/V2 compatible.
 
-      **⚠️ Prerequisites**
-      - A public domain with HTTPS is required for real payments (Alipay open platform needs a reachable callback URL)
-      - An Alipay open-platform app (with statement-query permission) plus your Alipay QR code
-      - Setup guide: https://github.com/Mashiro0619/PerPay/blob/main/docs/alipay-setup.md
+    **⚠️ Prerequisites**
+    - A public domain with HTTPS is required for real payments (Alipay open platform needs a reachable callback URL)
+    - An Alipay open-platform app (with statement-query permission) plus your Alipay QR code
+    - Setup guide: https://github.com/Mashiro0619/PerPay/blob/main/docs/alipay-setup.md
 
-      **First-time setup**
-      1. Open /admin/
-      2. Get the one-time token: check app logs for administrator_setup_required and copy setup_token
-      3. Submit the token and set the admin password
-      4. Follow the wizard: Alipay app credentials, upload QR code, connection test
-      5. Add a business site, configure EPay or native API credentials
-      6. Place a small real order to confirm reconciliation and callback delivery
+    **First-time setup**
+    1. Open /admin/
+    2. Get the one-time token: check app logs for administrator_setup_required and copy setup_token
+    3. Submit the token and set the admin password
+    4. Follow the wizard: Alipay app credentials, upload QR code, connection test
+    5. Add a business site, configure EPay or native API credentials
+    6. Place a small real order to confirm reconciliation and callback delivery
 
-      **Notes**
-      - Data (SQLite), backups and secrets all live in the app data directory; verify backups before upgrading
-      - Payers must send the exact amount shown; mismatched payments go to a manual review list
-      - Disclaimer: not an official Alipay product; account-risk is on the user (see upstream DISCLAIMER.md)
+    **Notes**
+    - Data (SQLite), backups and secrets all live in the app data directory; verify backups before upgrading
+    - Payers must send the exact amount shown; mismatched payments go to a manual review list
+    - Disclaimer: not an official Alipay product; account-risk is on the user (see upstream DISCLAIMER.md)
